@@ -1,7 +1,7 @@
-import { Suspense, useState } from "react"
 import { DocumentHandle } from "@sanity/sdk-react"
 import { Card, Flex, Grid, Spinner } from "@sanity/ui"
 import { styled } from "styled-components"
+import { startTransition, Suspense, useState } from "react"
 
 import { FeedbackList } from "./FeedbackList"
 import { FeedbackEdit } from "./FeedbackEdit"
@@ -14,13 +14,15 @@ const ScreenHeightCard = styled(Card)`
 export function Feedback() {
   const [selectedFeedback, setSelectedFeedback] =
     useState<DocumentHandle | null>(null)
+    const updateSelectedFeedback = (handle: DocumentHandle | null) =>
+        startTransition(() => setSelectedFeedback(handle))
 
   return (
     <Grid columns={5}>
       <ScreenHeightCard columnStart={1} columnEnd={3}>
         <Suspense fallback={<Loading />}>
           <FeedbackList
-            setSelectedFeedback={setSelectedFeedback}
+            setSelectedFeedback={updateSelectedFeedback}
             selectedFeedback={selectedFeedback}
           />
         </Suspense>
